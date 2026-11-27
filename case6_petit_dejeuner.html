@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Case n°6 - Petit-Déjeuner VIP ☕🥐</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(135deg, #f6d365 0%, #fda085 50%, #ff9a9e 100%);
+            --card-bg: rgba(255, 255, 255, 0.94);
+            --primary: #e17055;
+            --accent: #d63031;
+            --gold: #f39c12;
+            --text-dark: #2d3436;
+            --text-light: #636e72;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            min-height: 100vh;
+            background: var(--bg-gradient);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            overflow-x: hidden;
+            color: var(--text-dark);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 460px;
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border-radius: 28px;
+            padding: 26px 20px;
+            box-shadow: 0 20px 45px rgba(225, 112, 85, 0.28);
+            text-align: center;
+            position: relative;
+            z-index: 10;
+            border: 1px solid rgba(255, 255, 255, 0.7);
+        }
+
+        /* Animation Tasse de Café Fumante */
+        .coffee-stage {
+            position: relative;
+            height: 85px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            margin-bottom: 8px;
+        }
+
+        .coffee-cup {
+            font-size: 3.6rem;
+            line-height: 1;
+            filter: drop-shadow(0 6px 10px rgba(0,0,0,0.12));
+            animation: gentleBounce 2.5s ease-in-out infinite;
+        }
+
+        @keyframes gentleBounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-4px); }
+        }
+
+        .steam {
+            position: absolute;
+            top: 4px;
+            width: 8px;
+            height: 22px;
+            background: rgba(255, 255, 255, 0.85);
+            border-radius: 50%;
+            filter: blur(3px);
+            opacity: 0;
+            animation: riseSteam 2.4s infinite ease-out;
+        }
+
+        .steam:nth-child(1) { left: calc(50% - 14px); animation-delay: 0.2s; }
+        .steam:nth-child(2) { left: 50%; animation-delay: 0.9s; }
+        .steam:nth-child(3) { left: calc(50% + 14px); animation-delay: 1.6s; }
+
+        @keyframes riseSteam {
+            0% { transform: translateY(15px) scale(0.8); opacity: 0; }
+            40% { opacity: 0.8; }
+            100% { transform: translateY(-18px) scale(1.5); opacity: 0; }
+        }
+
+        .badge {
+            display: inline-block;
+            background: #ffeaa7;
+            color: #d35400;
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            font-size: 1.55rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 8px;
+            line-height: 1.25;
+        }
+
+        p.subtitle {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-bottom: 20px;
+            line-height: 1.45;
+        }
+
+        /* Grille du Menu interactif */
+        .section-label {
+            text-align: left;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin: 14px 0 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .menu-item {
+            background: #fff9f5;
+            border: 2px solid #ffe5d9;
+            border-radius: 16px;
+            padding: 12px 10px;
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            user-select: none;
+            position: relative;
+        }
+
+        .menu-item .emoji {
+            font-size: 1.75rem;
+            transition: transform 0.2s;
+        }
+
+        .menu-item .label {
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .menu-item.selected {
+            background: #fff0eb;
+            border-color: var(--primary);
+            transform: scale(1.03);
+            box-shadow: 0 6px 15px rgba(225, 112, 85, 0.22);
+        }
+
+        .menu-item.selected .emoji {
+            transform: scale(1.15);
+        }
+
+        .menu-item.selected::after {
+            content: "✓";
+            position: absolute;
+            top: 6px;
+            right: 8px;
+            background: var(--primary);
+            color: white;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            font-size: 0.7rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Sélecteur de lieu / moment */
+        .pill-row {
+            display: flex;
+            gap: 8px;
+            margin-top: 6px;
+        }
+
+        .pill-btn {
+            flex: 1;
+            padding: 10px 8px;
+            border-radius: 14px;
+            border: 2px solid #ffe5d9;
+            background: #fff9f5;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .pill-btn.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: white;
+            box-shadow: 0 4px 12px rgba(225, 112, 85, 0.3);
+        }
+
+        /* Bouton Valider */
+        .action-btn {
+            margin-top: 22px;
+            background: linear-gradient(45deg, #e17055, #ff7675);
+            color: white;
+            border: none;
+            padding: 15px 24px;
+            font-size: 1rem;
+            font-weight: 700;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(225, 112, 85, 0.32);
+            transition: transform 0.2s, box-shadow 0.2s;
+            width: 100%;
+        }
+
+        .action-btn:active {
+            transform: scale(0.97);
+        }
+
+        /* Ticket de commande récapitulatif */
+        .screen {
+            display: none;
+            animation: fadeIn 0.4s ease forwards;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .ticket-box {
+            background: #fffdf9;
+            border: 2px dashed #fab1a0;
+            border-radius: 20px;
+            padding: 18px 16px;
+            margin: 16px 0;
+            text-align: left;
+            position: relative;
+        }
+
+        .ticket-header {
+            text-align: center;
+            font-weight: 800;
+            font-size: 0.9rem;
+            color: var(--primary);
+            border-bottom: 1px dashed #fab1a0;
+            padding-bottom: 10px;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+        }
+
+        .ticket-list {
+            list-style: none;
+            font-size: 0.88rem;
+            color: var(--text-dark);
+            line-height: 1.7;
+        }
+
+        .ticket-list li::before {
+            content: "✨ ";
+        }
+
+        .ticket-footer {
+            margin-top: 12px;
+            padding-top: 10px;
+            border-top: 1px dashed #fab1a0;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--text-light);
+            text-align: center;
+        }
+
+        .secondary-btn {
+            margin-top: 10px;
+            background: transparent;
+            color: var(--text-light);
+            border: none;
+            font-size: 0.82rem;
+            font-weight: 600;
+            text-decoration: underline;
+            cursor: pointer;
+        }
+
+        /* Particules Explosion */
+        .emoji-particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            font-size: 1.8rem;
+            animation: flyOut 2.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes flyOut {
+            0% { opacity: 1; transform: translate(-50%, -50%) scale(0.3) rotate(0deg); }
+            70% { opacity: 1; }
+            100% { opacity: 0; transform: translate(var(--tx), var(--ty)) scale(1.3) rotate(var(--rot)); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="coffee-stage">
+            <div class="steam"></div>
+            <div class="steam"></div>
+            <div class="steam"></div>
+            <div class="coffee-cup">☕</div>
+        </div>
+
+        <div class="badge">Case n°6 • Room Service VIP</div>
+
+        <!-- ÉCRAN 1 : LE MENU DU PETIT-DÉJ -->
+        <div class="screen active" id="screen-menu">
+            <h1>Petit-déj à l'appartement !</h1>
+            <p class="subtitle">Aujourd'hui, interdiction de mettre un pied dans la cuisine. Compose ton petit-déjeuner sur mesure et je m'occupe de tout préparer avec amour ❤️</p>
+
+            <div class="section-label">🥐 Côté gourmandises (choisis ce qui te fait envie) :</div>
+            <div class="menu-grid" id="food-grid">
+                <div class="menu-item" onclick="toggleItem(this, 'Croissants & Pains au chocolat')">
+                    <span class="emoji">🥐</span>
+                    <span class="label">Viennoiseries</span>
+                </div>
+                <div class="menu-item" onclick="toggleItem(this, 'Crêpes maison toutes chaudes')">
+                    <span class="emoji">🥞</span>
+                    <span class="label">Crêpes maison</span>
+                </div>
+                <div class="menu-item" onclick="toggleItem(this, 'Tartines grillées beurre / confiture')">
+                    <span class="emoji">🥖</span>
+                    <span class="label">Tartines grillées</span>
+                </div>
+                <div class="menu-item" onclick="toggleItem(this, 'Œufs brouillés & toast salé')">
+                    <span class="emoji">🍳</span>
+                    <span class="label">Option salée</span>
+                </div>
+                <div class="menu-item" onclick="toggleItem(this, 'Fruits frais coupés')">
+                    <span class="emoji">🍓</span>
+                    <span class="label">Fruits frais</span>
+                </div>
+                <div class="menu-item" onclick="toggleItem(this, 'Pâte à tartiner & chantilly')">
+                    <span class="emoji">🍫</span>
+                    <span class="label">Touche sucrée</span>
+                </div>
+            </div>
+
+            <div class="section-label">🥤 Pour accompagner :</div>
+            <div class="menu-grid" id="drink-grid">
+                <div class="menu-item" onclick="toggleItem(this, 'Café bien chaud')">
+                    <span class="emoji">☕</span>
+                    <span class="label">Café</span>
+                </div>
+                <div class="menu-item" onclick="toggleItem(this, 'Chocolat chaud onctueux')">
+                    <span class="emoji">🤎</span>
+                    <span class="label">Chocolat chaud</span>
+                </div>
+                <div class="menu-item" onclick="toggleItem(this, 'Jus d’orange pressé')">
+                    <span class="emoji">🍊</span>
+                    <span class="label">Jus d'orange</span>
+                </div>
+                <div class="menu-item" onclick="toggleItem(this, 'Thé / Infusion')">
+                    <span class="emoji">🍵</span>
+                    <span class="label">Thé</span>
+                </div>
+            </div>
+
+            <div class="section-label">🛏️ Où est-ce qu'on sert ça ?</div>
+            <div class="pill-row">
+                <button class="pill-btn active" onclick="selectPlace(this, 'Directement au lit 🛏️')">Au lit 🛏️</button>
+                <button class="pill-btn" onclick="selectPlace(this, 'Sur la table façon brunch ☀️')">À table ☀️</button>
+            </div>
+
+            <button class="action-btn" onclick="validateOrder()">Valider ma commande ✨</button>
+        </div>
+
+        <!-- ÉCRAN 2 : TICKET DE COMMANDE VALIDÉ -->
+        <div class="screen" id="screen-ticket">
+            <h1>Commande enregistrée ! 🥰</h1>
+            <p class="subtitle">Fais une capture d'écran de ton ticket et envoie-le à ton chef cuisinier personnel :</p>
+
+            <div class="ticket-box">
+                <div class="ticket-header">Bon pour un Petit-Déj Royal 👑</div>
+                <ul class="ticket-list" id="order-summary"></ul>
+                <div class="ticket-footer" id="order-place">Service : Directement au lit 🛏️</div>
+            </div>
+
+            <button class="action-btn" onclick="triggerBreakfastBurst()">C'est parfait, j'ai hâte ! ❤️</button>
+            <br>
+            <button class="secondary-btn" onclick="editOrder()">Modifier mes choix</button>
+        </div>
+    </div>
+
+    <script>
+        let selectedItems = [];
+        let selectedPlace = "Directement au lit 🛏️";
+
+        function toggleItem(element, itemName) {
+            element.classList.toggle('selected');
+            if (selectedItems.includes(itemName)) {
+                selectedItems = selectedItems.filter(i => i !== itemName);
+            } else {
+                selectedItems.push(itemName);
+            }
+        }
+
+        function selectPlace(btn, placeText) {
+            document.querySelectorAll('.pill-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            selectedPlace = placeText;
+        }
+
+        function validateOrder() {
+            const listEl = document.getElementById('order-summary');
+            listEl.innerHTML = "";
+
+            const itemsToShow = selectedItems.length > 0 
+                ? selectedItems 
+                : ["Menu surprise du chef (100 % gourmand) 🥐☕"];
+
+            itemsToShow.forEach(item => {
+                const li = document.createElement('li');
+                li.textContent = item;
+                listEl.appendChild(li);
+            });
+
+            document.getElementById('order-place').textContent = `Service : ${selectedPlace}`;
+
+            document.getElementById('screen-menu').classList.remove('active');
+            document.getElementById('screen-ticket').classList.add('active');
+
+            triggerBreakfastBurst();
+        }
+
+        function editOrder() {
+            document.getElementById('screen-ticket').classList.remove('active');
+            document.getElementById('screen-menu').classList.add('active');
+        }
+
+        function triggerBreakfastBurst() {
+            const emojis = ['🥐', '☕', '🥞', '🍓', '❤️', '✨', '🍊', '🥰'];
+            for (let i = 0; i < 35; i++) {
+                const el = document.createElement('div');
+                el.className = 'emoji-particle';
+                el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                el.style.left = '50vw';
+                el.style.top = '45vh';
+
+                const angle = Math.random() * Math.PI * 2;
+                const distance = 100 + Math.random() * 260;
+                el.style.setProperty('--tx', Math.cos(angle) * distance + 'px');
+                el.style.setProperty('--ty', Math.sin(angle) * distance + 'px');
+                el.style.setProperty('--rot', (Math.random() - 0.5) * 600 + 'deg');
+
+                document.body.appendChild(el);
+                setTimeout(() => el.remove(), 2400);
+            }
+        }
+    </script>
+</body>
+</html>
