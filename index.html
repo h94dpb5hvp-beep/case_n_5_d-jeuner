@@ -3,248 +3,345 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Case n°6 - Petit-Déjeuner VIP ☕🥐</title>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+    <title>Case n°6 - Le Journal du Matin ☕🥐</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,600&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-gradient: linear-gradient(135deg, #f6d365 0%, #fda085 50%, #ff9a9e 100%);
-            --card-bg: rgba(255, 255, 255, 0.94);
-            --primary: #e17055;
-            --accent: #d63031;
-            --gold: #f39c12;
-            --text-dark: #2d3436;
-            --text-light: #636e72;
+            --bg-paper: #f7f1e3;
+            --bg-cream: #fffdf8;
+            --ink: #2c221e;
+            --muted: #7a6a61;
+            --terracotta: #c85a32;
+            --gold: #d49b35;
+            --sage: #4a7c59;
+            --border-line: #e2d5c3;
         }
 
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: 'Poppins', sans-serif;
+            font-family: 'Plus Jakarta Sans', sans-serif;
             -webkit-tap-highlight-color: transparent;
         }
 
         body {
             min-height: 100vh;
-            background: var(--bg-gradient);
+            background-color: var(--bg-paper);
+            background-image: 
+                radial-gradient(#dfd3c0 1px, transparent 1px),
+                linear-gradient(180deg, #f9f4ea 0%, #efe4d2 100%);
+            background-size: 20px 20px, 100% 100%;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
             padding: 16px;
             overflow-x: hidden;
-            color: var(--text-dark);
+            color: var(--ink);
         }
 
-        .container {
+        /* Format Gazette / Menu de Café Parisien (différent de la carte arrondie de la Case 5) */
+        .gazette-sheet {
             width: 100%;
-            max-width: 460px;
-            background: var(--card-bg);
-            backdrop-filter: blur(12px);
-            border-radius: 28px;
-            padding: 26px 20px;
-            box-shadow: 0 20px 45px rgba(225, 112, 85, 0.28);
-            text-align: center;
+            max-width: 470px;
+            background: var(--bg-cream);
+            border: 2px solid var(--ink);
+            border-radius: 6px;
+            padding: 20px 18px 24px;
+            box-shadow: 7px 7px 0px var(--ink);
             position: relative;
             z-index: 10;
-            border: 1px solid rgba(255, 255, 255, 0.7);
         }
 
-        /* Animation Tasse de Café Fumante */
-        .coffee-stage {
-            position: relative;
-            height: 85px;
+        /* En-tête façon journal du matin */
+        .gazette-top-meta {
             display: flex;
-            align-items: flex-end;
-            justify-content: center;
-            margin-bottom: 8px;
-        }
-
-        .coffee-cup {
-            font-size: 3.6rem;
-            line-height: 1;
-            filter: drop-shadow(0 6px 10px rgba(0,0,0,0.12));
-            animation: gentleBounce 2.5s ease-in-out infinite;
-        }
-
-        @keyframes gentleBounce {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-4px); }
-        }
-
-        .steam {
-            position: absolute;
-            top: 4px;
-            width: 8px;
-            height: 22px;
-            background: rgba(255, 255, 255, 0.85);
-            border-radius: 50%;
-            filter: blur(3px);
-            opacity: 0;
-            animation: riseSteam 2.4s infinite ease-out;
-        }
-
-        .steam:nth-child(1) { left: calc(50% - 14px); animation-delay: 0.2s; }
-        .steam:nth-child(2) { left: 50%; animation-delay: 0.9s; }
-        .steam:nth-child(3) { left: calc(50% + 14px); animation-delay: 1.6s; }
-
-        @keyframes riseSteam {
-            0% { transform: translateY(15px) scale(0.8); opacity: 0; }
-            40% { opacity: 0.8; }
-            100% { transform: translateY(-18px) scale(1.5); opacity: 0; }
-        }
-
-        .badge {
-            display: inline-block;
-            background: #ffeaa7;
-            color: #d35400;
-            padding: 5px 14px;
-            border-radius: 20px;
-            font-size: 0.75rem;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.68rem;
             font-weight: 800;
             text-transform: uppercase;
-            letter-spacing: 0.6px;
-            margin-bottom: 10px;
-        }
-
-        h1 {
-            font-size: 1.55rem;
-            font-weight: 800;
-            color: var(--primary);
+            letter-spacing: 1px;
+            color: var(--muted);
+            border-bottom: 1px solid var(--ink);
+            padding-bottom: 6px;
             margin-bottom: 8px;
-            line-height: 1.25;
         }
 
-        p.subtitle {
-            font-size: 0.9rem;
-            color: var(--text-light);
-            margin-bottom: 20px;
+        .gazette-masthead {
+            text-align: center;
+            border-bottom: 3px double var(--ink);
+            padding-bottom: 12px;
+            margin-bottom: 14px;
+        }
+
+        .gazette-masthead h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.75rem;
+            font-weight: 900;
+            color: var(--ink);
+            line-height: 1.1;
+            letter-spacing: -0.5px;
+        }
+
+        .gazette-masthead .tagline {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 0.88rem;
+            color: var(--terracotta);
+            margin-top: 4px;
+        }
+
+        .intro-note {
+            font-size: 0.85rem;
             line-height: 1.45;
+            color: var(--muted);
+            text-align: center;
+            margin-bottom: 16px;
+            padding: 0 4px;
         }
 
-        /* Grille du Menu interactif */
-        .section-label {
-            text-align: left;
-            font-size: 0.8rem;
-            font-weight: 700;
-            color: var(--text-dark);
-            margin: 14px 0 8px;
+        /* Titres de rubriques façon carte de bistrot */
+        .rubrique-header {
             display: flex;
             align-items: center;
-            gap: 6px;
+            gap: 8px;
+            margin: 14px 0 8px;
         }
 
-        .menu-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
+        .rubrique-header span {
+            font-size: 0.74rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: var(--terracotta);
+            white-space: nowrap;
         }
 
-        .menu-item {
-            background: #fff9f5;
-            border: 2px solid #ffe5d9;
-            border-radius: 16px;
-            padding: 12px 10px;
-            cursor: pointer;
-            transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+        .rubrique-header::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: var(--border-line);
+        }
+
+        /* Liste horizontale façon carte de restaurant (différent de la grille 2x2) */
+        .bistro-list {
             display: flex;
             flex-direction: column;
+            gap: 7px;
+        }
+
+        .bistro-row {
+            display: flex;
             align-items: center;
-            gap: 4px;
+            justify-content: space-between;
+            padding: 10px 12px;
+            background: #fdfaf3;
+            border: 1.5px solid var(--border-line);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
             user-select: none;
-            position: relative;
         }
 
-        .menu-item .emoji {
-            font-size: 1.75rem;
-            transition: transform 0.2s;
+        .bistro-row:active {
+            transform: scale(0.98);
         }
 
-        .menu-item .label {
-            font-size: 0.82rem;
-            font-weight: 600;
-            color: var(--text-dark);
+        .bistro-row.selected {
+            background: #fff3eb;
+            border-color: var(--terracotta);
+            box-shadow: 3px 3px 0px var(--terracotta);
+            transform: translate(-1px, -1px);
         }
 
-        .menu-item.selected {
-            background: #fff0eb;
-            border-color: var(--primary);
-            transform: scale(1.03);
-            box-shadow: 0 6px 15px rgba(225, 112, 85, 0.22);
+        .bistro-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-align: left;
         }
 
-        .menu-item.selected .emoji {
-            transform: scale(1.15);
+        .bistro-emoji {
+            font-size: 1.45rem;
+            line-height: 1;
         }
 
-        .menu-item.selected::after {
-            content: "✓";
-            position: absolute;
-            top: 6px;
-            right: 8px;
-            background: var(--primary);
-            color: white;
-            width: 18px;
-            height: 18px;
-            border-radius: 50%;
-            font-size: 0.7rem;
-            font-weight: 800;
+        .bistro-title {
+            font-size: 0.86rem;
+            font-weight: 700;
+            color: var(--ink);
+        }
+
+        .bistro-desc {
+            font-size: 0.72rem;
+            color: var(--muted);
+        }
+
+        .bistro-check {
+            width: 22px;
+            height: 22px;
+            border: 1.5px solid var(--ink);
+            border-radius: 4px;
             display: flex;
             align-items: center;
             justify-content: center;
-        }
-
-        /* Sélecteur de lieu / moment */
-        .pill-row {
-            display: flex;
-            gap: 8px;
-            margin-top: 6px;
-        }
-
-        .pill-btn {
-            flex: 1;
-            padding: 10px 8px;
-            border-radius: 14px;
-            border: 2px solid #ffe5d9;
-            background: #fff9f5;
             font-size: 0.8rem;
-            font-weight: 600;
-            color: var(--text-dark);
+            font-weight: 800;
+            color: transparent;
+            background: white;
+            flex-shrink: 0;
+            transition: all 0.2s;
+        }
+
+        .bistro-row.selected .bistro-check {
+            background: var(--terracotta);
+            border-color: var(--terracotta);
+            color: white;
+        }
+
+        /* Grille compacte pour les boissons */
+        .drinks-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .drink-card {
+            padding: 10px 8px;
+            background: #fdfaf3;
+            border: 1.5px solid var(--border-line);
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+            user-select: none;
+        }
+
+        .drink-card.selected {
+            background: #fff3eb;
+            border-color: var(--terracotta);
+            box-shadow: 3px 3px 0px var(--terracotta);
+        }
+
+        .drink-card.coffee-trap {
+            border-style: dashed;
+        }
+
+        /* Animation secousse + flash pour le piège Café et Table */
+        @keyframes shakeTease {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-7px) rotate(-1.5deg); }
+            40% { transform: translateX(7px) rotate(1.5deg); }
+            60% { transform: translateX(-5px); }
+            80% { transform: translateX(5px); }
+        }
+
+        .tease-shake {
+            animation: shakeTease 0.55s ease;
+            border-color: #d63031 !important;
+            background: #ffeaea !important;
+        }
+
+        /* Sélecteur de lieu */
+        .place-switch {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .place-btn {
+            padding: 11px 8px;
+            border: 1.5px solid var(--ink);
+            border-radius: 6px;
+            background: white;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--ink);
             cursor: pointer;
             transition: all 0.2s;
         }
 
-        .pill-btn.active {
-            background: var(--primary);
-            border-color: var(--primary);
-            color: white;
-            box-shadow: 0 4px 12px rgba(225, 112, 85, 0.3);
+        .place-btn.active {
+            background: var(--ink);
+            color: #fffdf8;
+            box-shadow: 3px 3px 0px var(--terracotta);
         }
 
-        /* Bouton Valider */
-        .action-btn {
-            margin-top: 22px;
-            background: linear-gradient(45deg, #e17055, #ff7675);
-            color: white;
-            border: none;
-            padding: 15px 24px;
-            font-size: 1rem;
-            font-weight: 700;
-            border-radius: 50px;
-            cursor: pointer;
-            box-shadow: 0 10px 20px rgba(225, 112, 85, 0.32);
-            transition: transform 0.2s, box-shadow 0.2s;
+        /* Bulle d'alerte taquine (Toast animé pour Café & À table) */
+        .tease-toast {
+            position: fixed;
+            top: 18px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-130%);
+            width: calc(100% - 32px);
+            max-width: 430px;
+            background: var(--ink);
+            color: #fffdf8;
+            border: 2px solid var(--gold);
+            border-radius: 12px;
+            padding: 14px 16px;
+            box-shadow: 0 14px 30px rgba(0,0,0,0.3);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .tease-toast.show {
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .tease-toast-icon {
+            font-size: 2rem;
+            flex-shrink: 0;
+        }
+
+        .tease-toast-text {
+            text-align: left;
+            font-size: 0.83rem;
+            line-height: 1.4;
+        }
+
+        .tease-toast-text strong {
+            display: block;
+            color: var(--gold);
+            font-size: 0.88rem;
+            margin-bottom: 2px;
+        }
+
+        /* Bouton principal style tampon */
+        .stamp-btn {
+            margin-top: 18px;
             width: 100%;
+            padding: 14px 20px;
+            background: var(--terracotta);
+            color: white;
+            border: 2px solid var(--ink);
+            border-radius: 6px;
+            font-size: 0.95rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            cursor: pointer;
+            box-shadow: 4px 4px 0px var(--ink);
+            transition: all 0.15s;
         }
 
-        .action-btn:active {
-            transform: scale(0.97);
+        .stamp-btn:active {
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0px var(--ink);
         }
 
-        /* Ticket de commande récapitulatif */
+        /* Écrans */
         .screen {
             display: none;
-            animation: fadeIn 0.4s ease forwards;
+            animation: fadeIn 0.35s ease forwards;
         }
 
         .screen.active {
@@ -252,234 +349,360 @@
         }
 
         @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
+            from { opacity: 0; transform: translateY(8px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
-        .ticket-box {
-            background: #fffdf9;
-            border: 2px dashed #fab1a0;
-            border-radius: 20px;
-            padding: 18px 16px;
-            margin: 16px 0;
+        /* Bon de commande final style reçu vintage */
+        .receipt-card {
+            background: #fff;
+            border: 2px dashed var(--ink);
+            padding: 16px;
+            margin: 14px 0;
             text-align: left;
             position: relative;
         }
 
-        .ticket-header {
-            text-align: center;
+        .receipt-stamp {
+            display: inline-block;
+            border: 2px solid var(--sage);
+            color: var(--sage);
             font-weight: 800;
-            font-size: 0.9rem;
-            color: var(--primary);
-            border-bottom: 1px dashed #fab1a0;
-            padding-bottom: 10px;
-            margin-bottom: 12px;
+            font-size: 0.72rem;
+            padding: 2px 8px;
             text-transform: uppercase;
+            transform: rotate(-3deg);
+            margin-bottom: 10px;
         }
 
-        .ticket-list {
+        .receipt-list {
             list-style: none;
-            font-size: 0.88rem;
-            color: var(--text-dark);
-            line-height: 1.7;
+            font-size: 0.86rem;
+            line-height: 1.75;
+            border-top: 1px solid var(--border-line);
+            border-bottom: 1px solid var(--border-line);
+            padding: 10px 0;
+            margin: 8px 0;
         }
 
-        .ticket-list li::before {
-            content: "✨ ";
+        .receipt-list li::before {
+            content: "▪ ";
+            color: var(--terracotta);
+            font-weight: 800;
         }
 
-        .ticket-footer {
+        .receipt-place {
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--terracotta);
+        }
+
+        .link-back {
             margin-top: 12px;
-            padding-top: 10px;
-            border-top: 1px dashed #fab1a0;
-            font-size: 0.82rem;
-            font-weight: 600;
-            color: var(--text-light);
-            text-align: center;
-        }
-
-        .secondary-btn {
-            margin-top: 10px;
-            background: transparent;
-            color: var(--text-light);
+            background: none;
             border: none;
-            font-size: 0.82rem;
+            color: var(--muted);
+            font-size: 0.8rem;
             font-weight: 600;
             text-decoration: underline;
             cursor: pointer;
         }
 
-        /* Particules Explosion */
-        .emoji-particle {
+        /* Particules Explosion ciblées par case */
+        .burst-emoji {
             position: fixed;
             pointer-events: none;
-            z-index: 9999;
-            font-size: 1.8rem;
-            animation: flyOut 2.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            z-index: 9998;
+            font-size: 1.45rem;
+            animation: itemBurst 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
 
-        @keyframes flyOut {
-            0% { opacity: 1; transform: translate(-50%, -50%) scale(0.3) rotate(0deg); }
-            70% { opacity: 1; }
+        @keyframes itemBurst {
+            0% { opacity: 1; transform: translate(-50%, -50%) scale(0.4) rotate(0deg); }
+            65% { opacity: 1; }
             100% { opacity: 0; transform: translate(var(--tx), var(--ty)) scale(1.3) rotate(var(--rot)); }
         }
     </style>
 </head>
 <body>
 
-    <div class="container">
-        <div class="coffee-stage">
-            <div class="steam"></div>
-            <div class="steam"></div>
-            <div class="steam"></div>
-            <div class="coffee-cup">☕</div>
+    <!-- Bulle taquine animée (Café / À table) -->
+    <div class="tease-toast" id="teaseToast">
+        <div class="tease-toast-icon" id="teaseIcon">🤨</div>
+        <div class="tease-toast-text">
+            <strong id="teaseTitle">Alerte détectée !</strong>
+            <span id="teaseBody">Message...</span>
+        </div>
+    </div>
+
+    <div class="gazette-sheet">
+        <div class="gazette-top-meta">
+            <span>Édition Spéciale • Case n°6</span>
+            <span>Service à l'appart</span>
         </div>
 
-        <div class="badge">Case n°6 • Room Service VIP</div>
+        <div class="gazette-masthead">
+            <h1>Le Petit Déj' de Manon</h1>
+            <div class="tagline">« Zéro effort ce matin, ton chef s'occupe de tout »</div>
+        </div>
 
-        <!-- ÉCRAN 1 : LE MENU DU PETIT-DÉJ -->
+        <!-- ÉCRAN 1 : CARTE DU BISTROT -->
         <div class="screen active" id="screen-menu">
-            <h1>Petit-déj à l'appartement !</h1>
-            <p class="subtitle">Aujourd'hui, interdiction de mettre un pied dans la cuisine. Compose ton petit-déjeuner sur mesure et je m'occupe de tout préparer avec amour ❤️</p>
+            <p class="intro-note">Coche tout ce qui te fait plaisir ci-dessous pour passer ta commande officielle à Tim :</p>
 
-            <div class="section-label">🥐 Côté gourmandises (choisis ce qui te fait envie) :</div>
-            <div class="menu-grid" id="food-grid">
-                <div class="menu-item" onclick="toggleItem(this, 'Croissants & Pains au chocolat')">
-                    <span class="emoji">🥐</span>
-                    <span class="label">Viennoiseries</span>
+            <div class="rubrique-header"><span>🥐 Côté Boulangerie & Douceurs</span></div>
+            <div class="bistro-list">
+                <div class="bistro-row" onclick="toggleFood(this, 'Croissants & Pains au chocolat', ['🥐', '🥖', '✨', '🧈'])">
+                    <div class="bistro-left">
+                        <span class="bistro-emoji">🥐</span>
+                        <div>
+                            <div class="bistro-title">Viennoiseries dorées</div>
+                            <div class="bistro-desc">Croissants pur beurre & pains au chocolat</div>
+                        </div>
+                    </div>
+                    <div class="bistro-check">✓</div>
                 </div>
-                <div class="menu-item" onclick="toggleItem(this, 'Crêpes maison toutes chaudes')">
-                    <span class="emoji">🥞</span>
-                    <span class="label">Crêpes maison</span>
+
+                <div class="bistro-row" onclick="toggleFood(this, 'Crêpes maison toutes chaudes', ['🥞', '🍯', '✨', '🍓'])">
+                    <div class="bistro-left">
+                        <span class="bistro-emoji">🥞</span>
+                        <div>
+                            <div class="bistro-title">Crêpes maison minute</div>
+                            <div class="bistro-desc">Pâte maison préparée sur place</div>
+                        </div>
+                    </div>
+                    <div class="bistro-check">✓</div>
                 </div>
-                <div class="menu-item" onclick="toggleItem(this, 'Tartines grillées beurre / confiture')">
-                    <span class="emoji">🥖</span>
-                    <span class="label">Tartines grillées</span>
+
+                <div class="bistro-row" onclick="toggleFood(this, 'Tartines grillées beurre & confiture', ['🍞', '🍓', '🧈', '✨'])">
+                    <div class="bistro-left">
+                        <span class="bistro-emoji">🍞</span>
+                        <div>
+                            <div class="bistro-title">Tartines croustillantes</div>
+                            <div class="bistro-desc">Pain grillé, beurre doux & confiture</div>
+                        </div>
+                    </div>
+                    <div class="bistro-check">✓</div>
                 </div>
-                <div class="menu-item" onclick="toggleItem(this, 'Œufs brouillés & toast salé')">
-                    <span class="emoji">🍳</span>
-                    <span class="label">Option salée</span>
+
+                <div class="bistro-row" onclick="toggleFood(this, 'Œufs brouillés & option salée', ['🍳', '🥓', '🧀', '✨'])">
+                    <div class="bistro-left">
+                        <span class="bistro-emoji">🍳</span>
+                        <div>
+                            <div class="bistro-title">Assiette salée du chef</div>
+                            <div class="bistro-desc">Œufs brouillés fondants & toasts</div>
+                        </div>
+                    </div>
+                    <div class="bistro-check">✓</div>
                 </div>
-                <div class="menu-item" onclick="toggleItem(this, 'Fruits frais coupés')">
-                    <span class="emoji">🍓</span>
-                    <span class="label">Fruits frais</span>
-                </div>
-                <div class="menu-item" onclick="toggleItem(this, 'Pâte à tartiner & chantilly')">
-                    <span class="emoji">🍫</span>
-                    <span class="label">Touche sucrée</span>
+
+                <div class="bistro-row" onclick="toggleFood(this, 'Fruits frais & touche chocolatée', ['🍓', '🍌', '🍫', '💕'])">
+                    <div class="bistro-left">
+                        <span class="bistro-emoji">🍓</span>
+                        <div>
+                            <div class="bistro-title">Fruits frais & Nutella</div>
+                            <div class="bistro-desc">Fraises, rondelles de banane & gourmandise</div>
+                        </div>
+                    </div>
+                    <div class="bistro-check">✓</div>
                 </div>
             </div>
 
-            <div class="section-label">🥤 Pour accompagner :</div>
-            <div class="menu-grid" id="drink-grid">
-                <div class="menu-item" onclick="toggleItem(this, 'Café bien chaud')">
-                    <span class="emoji">☕</span>
-                    <span class="label">Café</span>
+            <div class="rubrique-header"><span>🥤 Côté Boissons</span></div>
+            <div class="drinks-grid">
+                <div class="drink-card coffee-trap" id="coffeeCard" onclick="handleCoffeeTrap(this)">
+                    <span class="bistro-emoji">☕</span>
+                    <div style="text-align: left;">
+                        <div class="bistro-title">Café noir</div>
+                        <div class="bistro-desc">Serré ou allongé</div>
+                    </div>
                 </div>
-                <div class="menu-item" onclick="toggleItem(this, 'Chocolat chaud onctueux')">
-                    <span class="emoji">🤎</span>
-                    <span class="label">Chocolat chaud</span>
+
+                <div class="drink-card" onclick="toggleDrink(this, 'Chocolat chaud onctueux', ['🍫', '🤎', '🥛', '✨'])">
+                    <span class="bistro-emoji">🍫</span>
+                    <div style="text-align: left;">
+                        <div class="bistro-title">Chocolat chaud</div>
+                        <div class="bistro-desc">Bien crémeux</div>
+                    </div>
                 </div>
-                <div class="menu-item" onclick="toggleItem(this, 'Jus d’orange pressé')">
-                    <span class="emoji">🍊</span>
-                    <span class="label">Jus d'orange</span>
+
+                <div class="drink-card" onclick="toggleDrink(this, 'Jus d’orange pressé', ['🍊', '🍹', '☀️', '✨'])">
+                    <span class="bistro-emoji">🍊</span>
+                    <div style="text-align: left;">
+                        <div class="bistro-title">Jus d'orange</div>
+                        <div class="bistro-desc">Frais & vitaminé</div>
+                    </div>
                 </div>
-                <div class="menu-item" onclick="toggleItem(this, 'Thé / Infusion')">
-                    <span class="emoji">🍵</span>
-                    <span class="label">Thé</span>
+
+                <div class="drink-card" onclick="toggleDrink(this, 'Thé / Infusion', ['🍵', '🌿', '🍋', '✨'])">
+                    <span class="bistro-emoji">🍵</span>
+                    <div style="text-align: left;">
+                        <div class="bistro-title">Thé / Infusion</div>
+                        <div class="bistro-desc">Doux & parfumé</div>
+                    </div>
                 </div>
             </div>
 
-            <div class="section-label">🛏️ Où est-ce qu'on sert ça ?</div>
-            <div class="pill-row">
-                <button class="pill-btn active" onclick="selectPlace(this, 'Directement au lit 🛏️')">Au lit 🛏️</button>
-                <button class="pill-btn" onclick="selectPlace(this, 'Sur la table façon brunch ☀️')">À table ☀️</button>
+            <div class="rubrique-header"><span>🛏️ Lieu de livraison</span></div>
+            <div class="place-switch">
+                <button class="place-btn active" id="btn-bed" onclick="chooseBed(this)">Directement au lit 🛏️</button>
+                <button class="place-btn" id="btn-table" onclick="handleTableTrap(this)">À table 🪑</button>
             </div>
 
-            <button class="action-btn" onclick="validateOrder()">Valider ma commande ✨</button>
+            <button class="stamp-btn" onclick="submitOrder()">Tamponner ma commande ✍️</button>
         </div>
 
-        <!-- ÉCRAN 2 : TICKET DE COMMANDE VALIDÉ -->
-        <div class="screen" id="screen-ticket">
-            <h1>Commande enregistrée ! 🥰</h1>
-            <p class="subtitle">Fais une capture d'écran de ton ticket et envoie-le à ton chef cuisinier personnel :</p>
+        <!-- ÉCRAN 2 : BON DE COMMANDE OFFICIEL -->
+        <div class="screen" id="screen-receipt">
+            <div class="receipt-card">
+                <div class="receipt-stamp">Commande Validée • Prioritaire</div>
+                <div style="font-family: 'Playfair Display', serif; font-size: 1.25rem; font-weight: 900;">Bon pour un Petit-Déj VIP</div>
+                <div style="font-size: 0.75rem; color: var(--muted);">Préparé avec amour par Tim ❤️</div>
 
-            <div class="ticket-box">
-                <div class="ticket-header">Bon pour un Petit-Déj Royal 👑</div>
-                <ul class="ticket-list" id="order-summary"></ul>
-                <div class="ticket-footer" id="order-place">Service : Directement au lit 🛏️</div>
+                <ul class="receipt-list" id="receipt-items"></ul>
+
+                <div class="receipt-place" id="receipt-place">📍 Livraison : Directement au lit 🛏️</div>
             </div>
 
-            <button class="action-btn" onclick="triggerBreakfastBurst()">C'est parfait, j'ai hâte ! ❤️</button>
+            <p style="font-size: 0.82rem; color: var(--muted); margin-bottom: 12px;">Fais une capture d'écran de ce bon et envoie-la pour lancer la préparation en cuisine !</p>
+
+            <button class="stamp-btn" style="margin-top: 4px;" onclick="celebrateOrder()">J'ai hâte ! 🥰</button>
             <br>
-            <button class="secondary-btn" onclick="editOrder()">Modifier mes choix</button>
+            <button class="link-back" onclick="backToMenu()">Modifier ma sélection</button>
         </div>
     </div>
 
     <script>
-        let selectedItems = [];
-        let selectedPlace = "Directement au lit 🛏️";
+        let chosenItems = [];
+        let chosenPlace = "Directement au lit 🛏️";
+        let toastTimer = null;
 
-        function toggleItem(element, itemName) {
-            element.classList.toggle('selected');
-            if (selectedItems.includes(itemName)) {
-                selectedItems = selectedItems.filter(i => i !== itemName);
-            } else {
-                selectedItems.push(itemName);
+        function showTeaseToast(icon, title, message) {
+            const toast = document.getElementById('teaseToast');
+            document.getElementById('teaseIcon').textContent = icon;
+            document.getElementById('teaseTitle').textContent = title;
+            document.getElementById('teaseBody').textContent = message;
+
+            toast.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3800);
+        }
+
+        function burstFromElement(el, emojiList) {
+            const rect = el.getBoundingClientRect();
+            const cx = rect.left + rect.width / 2;
+            const cy = rect.top + rect.height / 2;
+
+            for (let i = 0; i < 14; i++) {
+                const p = document.createElement('div');
+                p.className = 'burst-emoji';
+                p.textContent = emojiList[Math.floor(Math.random() * emojiList.length)];
+                p.style.left = `${cx}px`;
+                p.style.top = `${cy}px`;
+
+                const angle = Math.random() * Math.PI * 2;
+                const dist = 45 + Math.random() * 95;
+                p.style.setProperty('--tx', Math.cos(angle) * dist + 'px');
+                p.style.setProperty('--ty', Math.sin(angle) * dist + 'px');
+                p.style.setProperty('--rot', (Math.random() - 0.5) * 420 + 'deg');
+
+                document.body.appendChild(p);
+                setTimeout(() => p.remove(), 950);
             }
         }
 
-        function selectPlace(btn, placeText) {
-            document.querySelectorAll('.pill-btn').forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-            selectedPlace = placeText;
+        function toggleFood(row, label, emojis) {
+            row.classList.toggle('selected');
+            if (chosenItems.includes(label)) {
+                chosenItems = chosenItems.filter(i => i !== label);
+            } else {
+                chosenItems.push(label);
+                burstFromElement(row, emojis);
+            }
         }
 
-        function validateOrder() {
-            const listEl = document.getElementById('order-summary');
-            listEl.innerHTML = "";
+        function toggleDrink(card, label, emojis) {
+            card.classList.toggle('selected');
+            if (chosenItems.includes(label)) {
+                chosenItems = chosenItems.filter(i => i !== label);
+            } else {
+                chosenItems.push(label);
+                burstFromElement(card, emojis);
+            }
+        }
 
-            const itemsToShow = selectedItems.length > 0 
-                ? selectedItems 
-                : ["Menu surprise du chef (100 % gourmand) 🥐☕"];
+        // Animation spéciale quand elle clique sur Café (qu'elle déteste)
+        function handleCoffeeTrap(card) {
+            card.classList.remove('tease-shake');
+            void card.offsetWidth;
+            card.classList.add('tease-shake');
 
-            itemsToShow.forEach(item => {
+            burstFromElement(card, ['🚫', '🤢', '☕', '❌', '😂']);
+            showTeaseToast(
+                '🤢',
+                'Euh... Depuis quand tu aimes le café ?!',
+                'Bien essayé ! Je sais très bien que tu détestes ça, choisis une vraie boisson 😋'
+            );
+        }
+
+        function chooseBed(btn) {
+            document.getElementById('btn-table').classList.remove('active');
+            btn.classList.add('active');
+            chosenPlace = "Directement au lit 🛏️";
+            burstFromElement(btn, ['🛏️', '❤️', '🥰', '✨']);
+        }
+
+        // Animation spéciale quand elle clique sur À table (alors qu'elle préfère au lit)
+        function handleTableTrap(btn) {
+            btn.classList.remove('tease-shake');
+            void btn.offsetWidth;
+            btn.classList.add('tease-shake');
+
+            // Rebasculer automatiquement sur "Au lit"
+            document.getElementById('btn-bed').classList.add('active');
+            btn.classList.remove('active');
+            chosenPlace = "Directement au lit 🛏️";
+
+            burstFromElement(btn, ['🛏️', '😏', '❤️', '👑']);
+            showTeaseToast(
+                '😏',
+                'Je te connais par cœur...',
+                'Avoue que tu préfères mille fois rester bien au chaud au lit ! Option « Au lit » activée d’office 🛏️❤️'
+            );
+        }
+
+        function submitOrder() {
+            const list = document.getElementById('receipt-items');
+            list.innerHTML = "";
+
+            const finalItems = chosenItems.length > 0
+                ? chosenItems
+                : ["Menu surprise complet préparé par le chef 🥐🍫🍊"];
+
+            finalItems.forEach(item => {
                 const li = document.createElement('li');
                 li.textContent = item;
-                listEl.appendChild(li);
+                list.appendChild(li);
             });
 
-            document.getElementById('order-place').textContent = `Service : ${selectedPlace}`;
+            document.getElementById('receipt-place').textContent = `📍 Livraison : ${chosenPlace}`;
 
             document.getElementById('screen-menu').classList.remove('active');
-            document.getElementById('screen-ticket').classList.add('active');
-
-            triggerBreakfastBurst();
+            document.getElementById('screen-receipt').classList.add('active');
+            celebrateOrder();
         }
 
-        function editOrder() {
-            document.getElementById('screen-ticket').classList.remove('active');
+        function backToMenu() {
+            document.getElementById('screen-receipt').classList.remove('active');
             document.getElementById('screen-menu').classList.add('active');
         }
 
-        function triggerBreakfastBurst() {
-            const emojis = ['🥐', '☕', '🥞', '🍓', '❤️', '✨', '🍊', '🥰'];
-            for (let i = 0; i < 35; i++) {
-                const el = document.createElement('div');
-                el.className = 'emoji-particle';
-                el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
-                el.style.left = '50vw';
-                el.style.top = '45vh';
-
-                const angle = Math.random() * Math.PI * 2;
-                const distance = 100 + Math.random() * 260;
-                el.style.setProperty('--tx', Math.cos(angle) * distance + 'px');
-                el.style.setProperty('--ty', Math.sin(angle) * distance + 'px');
-                el.style.setProperty('--rot', (Math.random() - 0.5) * 600 + 'deg');
-
-                document.body.appendChild(el);
-                setTimeout(() => el.remove(), 2400);
-            }
+        function celebrateOrder() {
+            const btn = document.querySelector('#screen-receipt .stamp-btn');
+            burstFromElement(btn, ['🥐', '🥞', '🍓', '🍫', '🍊', '❤️', '🛏️', '✨']);
+            setTimeout(() => burstFromElement(btn, ['❤️', '🥰', '👑', '✨']), 300);
         }
     </script>
 </body>
