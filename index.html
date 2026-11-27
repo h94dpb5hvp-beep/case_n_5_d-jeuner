@@ -41,7 +41,6 @@
             color: var(--ink);
         }
 
-        /* Format Gazette / Menu de Café Parisien (différent de la carte arrondie de la Case 5) */
         .gazette-sheet {
             width: 100%;
             max-width: 470px;
@@ -54,7 +53,6 @@
             z-index: 10;
         }
 
-        /* En-tête façon journal du matin */
         .gazette-top-meta {
             display: flex;
             justify-content: space-between;
@@ -102,7 +100,6 @@
             padding: 0 4px;
         }
 
-        /* Titres de rubriques façon carte de bistrot */
         .rubrique-header {
             display: flex;
             align-items: center;
@@ -126,7 +123,6 @@
             background: var(--border-line);
         }
 
-        /* Liste horizontale façon carte de restaurant (différent de la grille 2x2) */
         .bistro-list {
             display: flex;
             flex-direction: column;
@@ -202,7 +198,6 @@
             color: white;
         }
 
-        /* Grille compacte pour les boissons */
         .drinks-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -232,7 +227,6 @@
             border-style: dashed;
         }
 
-        /* Animation secousse + flash pour le piège Café et Table */
         @keyframes shakeTease {
             0%, 100% { transform: translateX(0); }
             20% { transform: translateX(-7px) rotate(-1.5deg); }
@@ -247,7 +241,6 @@
             background: #ffeaea !important;
         }
 
-        /* Sélecteur de lieu */
         .place-switch {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -272,7 +265,6 @@
             box-shadow: 3px 3px 0px var(--terracotta);
         }
 
-        /* Bulle d'alerte taquine (Toast animé pour Café & À table) */
         .tease-toast {
             position: fixed;
             top: 18px;
@@ -315,16 +307,15 @@
             margin-bottom: 2px;
         }
 
-        /* Bouton principal style tampon */
         .stamp-btn {
-            margin-top: 18px;
+            margin-top: 14px;
             width: 100%;
             padding: 14px 20px;
             background: var(--terracotta);
             color: white;
             border: 2px solid var(--ink);
             border-radius: 6px;
-            font-size: 0.95rem;
+            font-size: 0.92rem;
             font-weight: 800;
             text-transform: uppercase;
             letter-spacing: 0.6px;
@@ -333,12 +324,15 @@
             transition: all 0.15s;
         }
 
+        .stamp-btn.sage {
+            background: var(--sage);
+        }
+
         .stamp-btn:active {
             transform: translate(2px, 2px);
             box-shadow: 2px 2px 0px var(--ink);
         }
 
-        /* Écrans */
         .screen {
             display: none;
             animation: fadeIn 0.35s ease forwards;
@@ -353,7 +347,6 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* Bon de commande final style reçu vintage */
         .receipt-card {
             background: #fff;
             border: 2px dashed var(--ink);
@@ -397,8 +390,35 @@
             color: var(--terracotta);
         }
 
+        /* Aperçu de l'image générée (spécial mobile / iOS pour enregistrer dans Photos) */
+        .image-preview-box {
+            display: none;
+            margin-top: 14px;
+            padding: 12px;
+            background: #fdfaf3;
+            border: 1.5px solid var(--ink);
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .image-preview-box img {
+            width: 100%;
+            max-width: 280px;
+            border-radius: 6px;
+            border: 1px solid var(--border-line);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+            margin: 8px auto;
+            display: block;
+        }
+
+        .image-preview-hint {
+            font-size: 0.76rem;
+            font-weight: 700;
+            color: var(--terracotta);
+        }
+
         .link-back {
-            margin-top: 12px;
+            margin-top: 14px;
             background: none;
             border: none;
             color: var(--muted);
@@ -408,7 +428,6 @@
             cursor: pointer;
         }
 
-        /* Particules Explosion ciblées par case */
         .burst-emoji {
             position: fixed;
             pointer-events: none;
@@ -426,7 +445,6 @@
 </head>
 <body>
 
-    <!-- Bulle taquine animée (Café / À table) -->
     <div class="tease-toast" id="teaseToast">
         <div class="tease-toast-icon" id="teaseIcon">🤨</div>
         <div class="tease-toast-text">
@@ -564,10 +582,15 @@
                 <div class="receipt-place" id="receipt-place">📍 Livraison : Directement au lit 🛏️</div>
             </div>
 
-            <p style="font-size: 0.82rem; color: var(--muted); margin-bottom: 12px;">Fais une capture d'écran de ce bon et envoie-la pour lancer la préparation en cuisine !</p>
+            <!-- Bouton de téléchargement / sauvegarde de la commande en image -->
+            <button class="stamp-btn sage" id="downloadBtn" onclick="downloadOrderTicket(this)">Télécharger ma commande 📥</button>
 
-            <button class="stamp-btn" style="margin-top: 4px;" onclick="celebrateOrder()">J'ai hâte ! 🥰</button>
-            <br>
+            <!-- Zone d'aperçu fallback (utile sur Safari iOS pour "Enregistrer dans Photos") -->
+            <div class="image-preview-box" id="imagePreviewBox">
+                <div class="image-preview-hint" id="previewHint">📱 Sur iPhone : appuie longuement sur l'image ci-dessous puis « Enregistrer dans Photos »</div>
+                <img id="generatedTicketImg" alt="Ticket de commande petit-déjeuner">
+            </div>
+
             <button class="link-back" onclick="backToMenu()">Modifier ma sélection</button>
         </div>
     </div>
@@ -633,7 +656,6 @@
             }
         }
 
-        // Animation spéciale quand elle clique sur Café (qu'elle déteste)
         function handleCoffeeTrap(card) {
             card.classList.remove('tease-shake');
             void card.offsetWidth;
@@ -654,13 +676,11 @@
             burstFromElement(btn, ['🛏️', '❤️', '🥰', '✨']);
         }
 
-        // Animation spéciale quand elle clique sur À table (alors qu'elle préfère au lit)
         function handleTableTrap(btn) {
             btn.classList.remove('tease-shake');
             void btn.offsetWidth;
             btn.classList.add('tease-shake');
 
-            // Rebasculer automatiquement sur "Au lit"
             document.getElementById('btn-bed').classList.add('active');
             btn.classList.remove('active');
             chosenPlace = "Directement au lit 🛏️";
@@ -673,25 +693,30 @@
             );
         }
 
+        function getFinalItems() {
+            return chosenItems.length > 0
+                ? chosenItems
+                : ["Menu surprise complet préparé par le chef 🥐🍫🍊"];
+        }
+
         function submitOrder() {
             const list = document.getElementById('receipt-items');
             list.innerHTML = "";
 
-            const finalItems = chosenItems.length > 0
-                ? chosenItems
-                : ["Menu surprise complet préparé par le chef 🥐🍫🍊"];
-
-            finalItems.forEach(item => {
+            getFinalItems().forEach(item => {
                 const li = document.createElement('li');
                 li.textContent = item;
                 list.appendChild(li);
             });
 
             document.getElementById('receipt-place').textContent = `📍 Livraison : ${chosenPlace}`;
+            document.getElementById('imagePreviewBox').style.display = 'none';
 
             document.getElementById('screen-menu').classList.remove('active');
             document.getElementById('screen-receipt').classList.add('active');
-            celebrateOrder();
+
+            const btn = document.getElementById('downloadBtn');
+            burstFromElement(btn, ['🥐', '🥞', '🍓', '🍫', '🍊', '❤️', '🛏️', '✨']);
         }
 
         function backToMenu() {
@@ -699,10 +724,154 @@
             document.getElementById('screen-menu').classList.add('active');
         }
 
-        function celebrateOrder() {
-            const btn = document.querySelector('#screen-receipt .stamp-btn');
-            burstFromElement(btn, ['🥐', '🥞', '🍓', '🍫', '🍊', '❤️', '🛏️', '✨']);
-            setTimeout(() => burstFromElement(btn, ['❤️', '🥰', '👑', '✨']), 300);
+        /* =========================================================
+           GÉNÉRATION DE L'IMAGE PNG DU BON DE COMMANDE (CANVAS)
+           - Sur mobile (iOS/Android) : ouvre la feuille de partage native ("Enregistrer l'image" -> Photos) ou affiche l'image prête à enregistrer
+           - Sur ordinateur : télécharge directement le fichier PNG dans Téléchargements
+           ========================================================= */
+        function createTicketCanvas() {
+            const items = getFinalItems();
+            const width = 800;
+            const lineHeight = 52;
+            const height = 560 + items.length * lineHeight;
+
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+
+            // Fond papier crème
+            ctx.fillStyle = '#f7f1e3';
+            ctx.fillRect(0, 0, width, height);
+
+            // Ombre portée décalée façon gazette
+            ctx.fillStyle = '#2c221e';
+            ctx.fillRect(46, 46, width - 80, height - 80);
+
+            // Carte intérieure blanche/crème
+            ctx.fillStyle = '#fffdf8';
+            ctx.fillRect(36, 36, width - 80, height - 80);
+            ctx.lineWidth = 4;
+            ctx.strokeStyle = '#2c221e';
+            ctx.strokeRect(36, 36, width - 80, height - 80);
+
+            // En-tête
+            ctx.fillStyle = '#7a6a61';
+            ctx.font = 'bold 20px sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('ÉDITION SPÉCIALE • CASE N°6 • SERVICE À L’APPART', width / 2, 95);
+
+            ctx.fillStyle = '#2c221e';
+            ctx.font = 'bold 46px Georgia, serif';
+            ctx.fillText('Le Petit Déj’ de Manon', width / 2, 155);
+
+            ctx.fillStyle = '#c85a32';
+            ctx.font = 'italic 24px Georgia, serif';
+            ctx.fillText('« Bon officiel préparé avec amour par Tim ❤️ »', width / 2, 198);
+
+            // Ligne de séparation
+            ctx.strokeStyle = '#e2d5c3';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(80, 228);
+            ctx.lineTo(width - 80, 228);
+            ctx.stroke();
+
+            // Tampon vert validé
+            ctx.save();
+            ctx.translate(185, 275);
+            ctx.rotate(-0.05);
+            ctx.strokeStyle = '#4a7c59';
+            ctx.lineWidth = 3;
+            ctx.strokeRect(-105, -24, 210, 42);
+            ctx.fillStyle = '#4a7c59';
+            ctx.font = 'bold 20px sans-serif';
+            ctx.fillText('COMMANDE VALIDÉE', 0, 5);
+            ctx.restore();
+
+            // Liste des articles commandés
+            ctx.textAlign = 'left';
+            ctx.fillStyle = '#2c221e';
+            ctx.font = 'bold 26px sans-serif';
+            let y = 345;
+
+            items.forEach(item => {
+                ctx.fillStyle = '#c85a32';
+                ctx.fillText('▪', 85, y);
+                ctx.fillStyle = '#2c221e';
+                ctx.fillText(item, 118, y);
+                y += lineHeight;
+            });
+
+            // Ligne du bas
+            y += 15;
+            ctx.strokeStyle = '#e2d5c3';
+            ctx.beginPath();
+            ctx.moveTo(80, y);
+            ctx.lineTo(width - 80, y);
+            ctx.stroke();
+
+            // Lieu de livraison
+            y += 50;
+            ctx.fillStyle = '#c85a32';
+            ctx.font = 'bold 27px sans-serif';
+            ctx.fillText(`📍 Livraison : ${chosenPlace}`, 85, y);
+
+            // Pied de ticket
+            y += 55;
+            ctx.textAlign = 'center';
+            ctx.fillStyle = '#7a6a61';
+            ctx.font = '20px sans-serif';
+            ctx.fillText('À présenter au chef cuisinier dès le réveil ✨', width / 2, y);
+
+            return canvas;
+        }
+
+        async function downloadOrderTicket(btn) {
+            burstFromElement(btn, ['📥', '🖼️', '❤️', '🥐', '✨']);
+
+            const canvas = createTicketCanvas();
+            const dataUrl = canvas.toDataURL('image/png');
+
+            // Détection mobile (iPhone / iPad / Android)
+            const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+
+            if (isMobile) {
+                // 1. Affiche l'image directement à l'écran (garantit l'enregistrement dans Photos sur Safari iOS)
+                const previewBox = document.getElementById('imagePreviewBox');
+                const previewImg = document.getElementById('generatedTicketImg');
+                previewImg.src = dataUrl;
+                previewBox.style.display = 'block';
+
+                // 2. Tente d'ouvrir le menu natif iOS/Android ("Enregistrer l'image" -> pellicule Photos)
+                try {
+                    const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+                    const file = new File([blob], 'commande-petit-dej.png', { type: 'image/png' });
+
+                    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+                        await navigator.share({
+                            files: [file],
+                            title: 'Ma commande Petit-Déj VIP'
+                        });
+                        showTeaseToast('📸', 'Commande prête !', 'Choisis « Enregistrer l’image » pour la mettre dans tes Photos ❤️');
+                        return;
+                    }
+                } catch (err) {
+                    console.log('Partage natif annulé ou non supporté, aperçu affiché.');
+                }
+
+                showTeaseToast('📱', 'Ticket généré ci-dessous !', 'Appuie longuement sur l’image puis touche « Enregistrer dans Photos » 🖼️');
+            } else {
+                // Sur ordinateur (Mac / PC) : téléchargement direct dans le dossier Téléchargements
+                const link = document.createElement('a');
+                link.download = 'commande-petit-dej-manon.png';
+                link.href = dataUrl;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+
+                showTeaseToast('💻', 'Téléchargement lancé !', 'Ton bon de commande PNG a été enregistré dans tes Téléchargements 📥');
+            }
         }
     </script>
 </body>
